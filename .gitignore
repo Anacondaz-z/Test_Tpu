@@ -1,0 +1,27 @@
+#venv and cache
+.venv/
+__pycache__/
+cache/
+*.pyc
+.vscode/
+.env
+
+#Qdrant
+qdrant_storage/
+qdrant_data/
+
+#local data
+api_data.json
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+
+# Ruff cache
+.ruff_cache/
+
+#Streamlit
+.streamlit/secrets.toml
+
+src/content
