@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+markers = [
+    "live_llm: тесты, требующие запущенный Ollama (реальный вызов LLM)",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

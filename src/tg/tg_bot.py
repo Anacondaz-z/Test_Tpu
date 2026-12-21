@@ -19,7 +19,7 @@ from aiogram.enums import ChatAction
 from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
-from agent.react_agent import run_agent
+from agent.agent import run_agent
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "7882286658:AAFkrB2UVvBnKRs3wIv1mHEJt0nOdlwgVJc")
 TELEGRAM_MESSAGE_LIMIT = 100
@@ -55,8 +55,8 @@ async def _reply(message: Message, text: str) -> None:
 @dp.message(CommandStart())
 async def cmd_start(message: Message) -> None:
     await message.answer(
-        "Привет! Я бот Allsee.\n"
-        "Напиши вопрос — я спрошу агента.\n\n"
+        "Привет! Я бот-помощник.\n"
+        "Напиши вопрос — я отвечу.\n\n"
         "/ping — проверить, что бот жив\n"
         "/reset — начать диалог заново"
     )
