@@ -10,6 +10,8 @@ from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
 from settings import settings
+from jev import jev_response
+
 
 SYSTEM_PROMPT = """
 Ты — личный помощник IT-специалиста. Ты дружелюбен и помогаешь решать задачи.
@@ -38,6 +40,17 @@ agent = create_agent(
     checkpointer=checkpointer,
 )
 
+threshold = 0.55 # Порог для выявления вредоносного промпта
+
+Message_filter = "Вы просите прямое решение задачи. Я могу лишь подсказать теорию или помочь с ходом решения. Пожалуйста, переформулируйте вопрос."
+
+def censor(prompt:str):
+    a = float(jev_response(prompt))
+    print(a)
+    if a>threshold:
+        return Message_filter
+    else:
+        return True
 
 async def run_agent(question: str, thread_id: str) -> dict:
     """Запускает агента с вопросом пользователя.
@@ -62,7 +75,6 @@ async def run_agent(question: str, thread_id: str) -> dict:
 
 
 async def main():
-    """CLI-режим для локального тестирования агента."""
     thread_id = "user_123"  # В Telegram-боте берётся из user_id
 
     print("Agent started. Type 'exit' to stop.")
@@ -72,9 +84,14 @@ async def main():
             break
 
         try:
-            result = await run_agent(prompt, thread_id)
-            answer = result["messages"][-1].content
-            print(f"Бот: {answer}")
+            censorship = censor(prompt) 
+            if censorship == True:
+
+                result = await run_agent(prompt, thread_id)
+                answer = result["messages"][-1].content
+                print(f"Бот: {answer}")
+            else:
+                print(censorship)
         except TimeoutError:
             print("Агент не успел ответить. Попробуйте ещё раз.")
         except Exception as e:
